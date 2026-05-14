@@ -1,0 +1,48 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Project",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "cd '${workspaceFolder}'; Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue; mkdir bin -ErrorAction SilentlyContinue; $files = Get-ChildItem -Recurse -Include *.java src; javac --release 21 -d bin @($files.FullName)"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$javac"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true
+            }
+        },
+        {
+            "label": "Build and Run",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "cd '${workspaceFolder}'; Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue; mkdir bin -ErrorAction SilentlyContinue; $files = Get-ChildItem -Recurse -Include *.java src; javac --release 21 -d bin @($files.FullName); java -cp bin main.Main"
+            ],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$javac"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true
+            },
+            "dependsOn": []
+        }
+    ]
+}

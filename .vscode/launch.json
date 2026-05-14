@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "main.Main",
+            "projectName": "SimpleChess"
+        },
+        {
+            "name": "Launch Chess Game",
+            "type": "java",
+            "request": "launch",
+            "mainClass": "main.Main",
+            "projectName": "JavaProject",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "preLaunchTask": "Build Project"
+        }
+    ]
+}
